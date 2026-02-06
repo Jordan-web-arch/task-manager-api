@@ -1,0 +1,36 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: api_password
+      MYSQL_DATABASE:  task_manager_api
+      MYSQL_USER: api
+      MYSQL_PASSWORD: 1234
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - taskapi_default 
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: api
+      PMA_PASSWORD: 1234
+    ports:
+      - "8080:80" 
+    depends_on:
+      - mysql 
+    networks:
+      - taskapi_default
+
+volumes:
+  mysql_data:
+
+networks:
+  taskapi_default:
+    driver: bridge
+  
